@@ -78,7 +78,7 @@ public:
     }
    
 
-    vector<unique_ptr<Searchable>> successors() const{
+    vector<unique_ptr<Searchable>> successors()const{
 		vector<unique_ptr<Searchable>> successors;
 		int x;
         int y;
@@ -93,7 +93,6 @@ public:
             }
         }
         set<int>::iterator itr;
-        itr=board[x][y].begin();
         for(itr= board[x][y].begin(); itr != board[x][y].end(); itr++){
             Sudoku *tempS= new Sudoku(*this);
             if(tempS->setSquare(x,y,*itr)){
@@ -108,6 +107,16 @@ public:
         }
         return successors;
 	}
+    int heuristicValue() const {
+        int heuristicValue = 0;
+        for (int row = 0; row < size; ++row) {
+            for (int col = 0; col < size; ++col) {
+                if (board.at(row).at(col).size() != 1)
+                    heuristicValue += board.at(row).at(col).size();
+            }
+        }
+        return heuristicValue;
+    }
 
 
     void deleteRowVal(const int row,const int value){
@@ -143,13 +152,16 @@ public:
         
         while(changes != 0){
             changes= 0;
-            if(!loopGrid()){
+            if(!loop()){
                 return false;
             }
-            if(correct.size() ==(size*size)){
+            else{
+                if(correct.size() ==(size*size)){
                 return true;
             }
             deleteDup();
+            }
+            
 
             
         }
@@ -161,7 +173,7 @@ public:
         deleteValBox(x/sqrt(size),y/sqrt(size),value);
     }
 
-    const bool loopGrid(){
+    const bool loop(){
         for(int y= 0; y< size; y++){
             for(int x= 0; x< size; x++){
                 if(board[x][y].size()== 1){
