@@ -82,9 +82,12 @@ public:
     void loop(){
         for (int i = 0; i < size; ++i) {
 			for (int j = 0; j < size; ++j) {
-                removeValueFomRow();
-                removeValueFomColumn();
-                removeValueFomBox();
+                int val = *board.at(i).at(j).begin();
+                if (board.at(i).at(j).size() == 1) {
+                    removeValueFomRow(i, val);
+					removeValueFomColumn(j, val);
+				    removeValueFomBox((int)(i / sqrt(size)), (int)(j / sqrt(size)), val);
+                    }
                 }
             }
         }
