@@ -109,10 +109,10 @@ public:
 	}
     int heuristicValue() const {
         int heuristicValue = 0;
-        for (int row = 0; row < size; ++row) {
-            for (int col = 0; col < size; ++col) {
-                if (board.at(row).at(col).size() != 1)
-                    heuristicValue += board.at(row).at(col).size();
+        for (int x = 0; x < size; x++) {
+            for (int y = 0; y < size; y++) {
+                if (board[x][y].size() != 1)
+                    heuristicValue += board[x][y].size();
             }
         }
         return heuristicValue;
