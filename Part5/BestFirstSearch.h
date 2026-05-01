@@ -45,13 +45,14 @@ public:
             if (priorityQueue.top()->isSolution()){
                 return priorityQueue.top().get();
             }
-            vector<unique_ptr<Searchable>> successors = 
-            priorityQueue.top()->successors();
-            priorityQueue.pop();
-            for (int i = 0; i < successors.size(); ++i) {
-                priorityQueue.push(move(successors.at(i)));
+            else{
+                vector<unique_ptr<Searchable>> successors = priorityQueue.top()->successors();
+                priorityQueue.pop();
+                for (int i = 0; i < successors.size(); ++i) {
+                    priorityQueue.push(move(successors[i]));
+                }
+                ++nodes;
             }
-            ++nodes;
         }
         return nullptr;
     }

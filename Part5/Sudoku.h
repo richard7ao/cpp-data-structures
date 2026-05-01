@@ -149,7 +149,6 @@ public:
         correct.insert({row,column});
         board[row][column].insert(value);
         changes= 1;
-        
         while(changes != 0){
             changes= 0;
             if(!loop()){
