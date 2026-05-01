@@ -226,6 +226,9 @@ public:
             }
 
     }
+    void functionTest(){
+        return;
+    }
 };
 
 
