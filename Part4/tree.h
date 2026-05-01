@@ -38,6 +38,94 @@ public:
         root->write(output);
         return output;
     }
+    void leftRotation(TreeNode<T>* node){
+        TreeNode<T>* rightChild = node->rightChild.release();
+        TreeNode<T>* parent = node->parent;
+        if(parent == nullptr){
+            rightChild->parent = nullptr;
+            root.release();
+            root = unique_ptr<TreeNode<T>>(rightChild);
+        } 
+        else{
+            if(parent->rightChild == nullptr){
+                parent->leftChild.release();
+                parent->setLeftChild(rightChild);
+                }
+            else{
+                parent->rightChild.release();
+                parent->setRightChild(rightChild);
+                }
+        }
+        rightChild->setLeftChild(node);
+    }
+
+    void rightRotation(TreeNode<T>* node){
+        TreeNode<T>* leftChild = node->leftChild.release();
+        TreeNode<T>* parent = node->parent;
+        if(parent == nullptr){
+            leftChild->parent = nullptr;
+            root.release();
+            root = unique_ptr<TreeNode<T>>(leftChild);
+        } else{
+            if(parent->leftChild.get() == nullptr){
+                parent->rightChild.release();
+                parent->setRightChild(leftChild);
+                }
+            else{
+                parent->leftChild.release();
+                parent->setLeftChild(leftChild);
+            }
+        }
+        leftChild->setRightChild(node);
+    }
+
+
+    void leftRightRotation(TreeNode<T>* node){
+        TreeNode<T>* leftChild = node->leftChild.release();
+        TreeNode<T>* leftRightChild = leftChild->rightChild.release();
+        node->setLeftChild(leftRightChild);
+        leftRightChild->setLeftChild(leftChild);
+        rightRotation(node);
+    }
+
+    void rightLeftRotation(TreeNode<T>* node){
+        TreeNode<T>* rightChild = node->rightChild.release();
+        TreeNode<T>* rightLeftChild = rightChild->leftChild.release();
+        node->setRightChild(rightLeftChild);
+        rightLeftChild->setRightChild(rightChild);
+        leftRotation(node);
+    }
+    void rebalance(TreeNode<T>* node){
+        if (node->leftChild == nullptr){
+            
+            if (node->rightChild.get()->leftChild.get() == nullptr){
+                leftRotation(node);
+            }
+            else{
+                rightLeftRotation(node);
+            }
+        }
+        else{
+            
+            if (node->leftChild.get()->leftChild.get() == nullptr){
+                leftRightRotation(node);
+            }
+            else{
+                rightRotation(node);
+            }
+        }
+    }
+    void balanceFactor(TreeNode<T> *node){
+        TreeNode<T> *temp = node->parent;
+        if(temp != nullptr){
+            temp = temp->parent;
+            if (temp != nullptr){
+                if (maxDepth(temp->leftChild.get())-maxDepth(temp->rightChild.get()) == 2 || maxDepth(temp->rightChild.get())-maxDepth(temp->rightChild.get()) == 2){
+                        rebalance(temp);
+                        }
+            }
+        }
+    }
     TreeNode<T>* insert(T data){
         TreeNode<T> *tempRoot=root.get();
         if (tempRoot == nullptr) {
@@ -50,6 +138,7 @@ public:
                     if (tempRoot->rightChild.get() == nullptr){
                         TreeNode<T> *node = new TreeNode<T>(data);
                         tempRoot->setRightChild(node);
+                        balanceFactor(node);
                         return node;
                     }
                     tempRoot = tempRoot->rightChild.get();
@@ -58,6 +147,7 @@ public:
                     if (tempRoot->leftChild.get() == nullptr){
                         TreeNode<T> *node = new TreeNode<T>(data);
                         tempRoot->setLeftChild(node);
+                        balanceFactor(node);
                         return node;
                     }
                     tempRoot = tempRoot->leftChild.get();
