@@ -10,8 +10,8 @@ using namespace std;
 //Last commit
 // this is provided code for the last part of the README
 
-std::string intToString(const int x) {
-    std::ostringstream str;
+string intToString(const int x) {
+    ostringstream str;
     str << x;
     return str.str();
 }
@@ -19,18 +19,18 @@ std::string intToString(const int x) {
 class CountdownSolution {
   
 private:
-    std::string solution;
+    string solution;
     int value;
     
 public:
     
     CountdownSolution() : solution(), value(0) {}
     
-    CountdownSolution(const std::string & solutionIn, const int valueIn)
+    CountdownSolution(const string & solutionIn, const int valueIn)
         : solution(solutionIn), value(valueIn) {
     }
     
-    const std::string & getSolution() const {
+    const string & getSolution() const {
         return solution;
     }
     
@@ -43,10 +43,10 @@ public:
 // Do not edit above this line
 
 // TODO: write code here:
-double evaluateCountdown(std::string _string){
-    std::vector<double> result;
-    std::istringstream iss(_string);
-    for(std::string _string; iss >> _string; )
+double evaluateCountdown(string _string){
+    vector<double> result;
+    istringstream iss(_string);
+    for(string _string; iss >> _string; )
         if (_string == "+"){
             double num1 = result[result.size()-1];
             result.erase(result.end()-1);
@@ -122,18 +122,13 @@ void create(vector<int>& nums,vector<vector<int>>&v,int i){
     }
 
 CountdownSolution solveCountdownProblem(vector<int> nums, int target){
-    vector<std::string> operVec;
-    operVec.push_back("+");
-    operVec.push_back("-");
-    operVec.push_back("*");
-    operVec.push_back("/");
+    vector<string> operVec{"+","-","*","/"};
     double closetvalue;
-    std::string closetstring;
+    string closetstring;
     vector<int> numVec = sortB(nums);
     vector<vector<int>> combinations = getCombinations(numVec);
     bool flag =true;
     while(flag){
-        int count=1;
         for(int a = 0; a < operVec.size(); ++a){
             for(int b = 0; b < operVec.size(); ++b){
                 for(int c = 0; c < operVec.size(); ++c){
@@ -141,9 +136,9 @@ CountdownSolution solveCountdownProblem(vector<int> nums, int target){
                         for(int e = 0; e < operVec.size(); ++e){
                             for (int numofnum=0; numofnum < 6; ++numofnum) {
                                 string s="";
-                                s = s + intToString(nums[0]);
+                                s = s + intToString(numVec[0]);
                                 for(int i = 1; i <= numofnum ; ++i){
-                                    s = s + " " + intToString(nums[i]) ;
+                                    s = s + " " + intToString(numVec[i]) ;
                                 }
                                 if (numofnum>=1){
                                     s = s + " " + operVec[a];
@@ -167,7 +162,8 @@ CountdownSolution solveCountdownProblem(vector<int> nums, int target){
                                 double difference = target - result;
                                 if (difference ==0){
                                     return CountdownSolution(s, result);
-                                } else if (closetvalue > abs(target - result)){
+                                }
+                                 else if (closetvalue > abs(target - result)){
                                     closetvalue = difference;
                                     closetstring = s;
                                 }
@@ -177,6 +173,7 @@ CountdownSolution solveCountdownProblem(vector<int> nums, int target){
                 }
             }
         }
+        int count=1;
         if(count>combinations.size()-1){
             flag = false;
         }
