@@ -105,9 +105,11 @@ void create(vector<int>& nums,vector<vector<int>>&v,int i){
         }
         for(int j=i;j<nums.size();j++)
         {
-            swap(nums[i],nums[j]);
-            create(nums,v,i+1);
-            swap(nums[i],nums[j]);
+            int count=i;
+            swap(nums[count],nums[j]);
+            create(nums,v,count+1);
+            swap(nums[count],nums[j]);
+            
         }
           
     }
