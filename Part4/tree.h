@@ -19,6 +19,7 @@ public:
         root= unique_ptr<TreeNode<T>>(copyConstructor(tree.root.get()));
     }
     
+
     TreeNode<T>* copyConstructor(const TreeNode<T> *tree){
         if(tree== nullptr){
             return nullptr;
@@ -65,8 +66,7 @@ public:
             leftChild->parent= nullptr;
             root.release();
             root= unique_ptr<TreeNode<T>>(leftChild);
-            }
-        else{
+        } else{
             if(parent->leftChild.get()== nullptr){
                 parent->rightChild.release();
                 parent->setRightChild(leftChild);
@@ -126,7 +126,7 @@ public:
                 if(temp->leftChild.get() != nullptr){
                     a= maxDepth(temp->leftChild.get());
                 }
-                if(a - b== 2 ||b - a== 2){
+                if(a - b== 2 || b - a== 2){
                     rebalance(temp);
                 }
             }
@@ -152,12 +152,13 @@ public:
             tempRoot->setRightChild(node);
             balanceFactor(node);
             return node;
-            }
-        else{
+                }
+        else if(data < tempRoot->data){
             tempRoot->setLeftChild(node);
             balanceFactor(node);
             return node;
-            }
+        }
+        return tempRoot;
         }
     }
 
