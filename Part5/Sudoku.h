@@ -3,11 +3,18 @@
 
 #include "Searchable.h"
 #include <set>
+#include <math.h>
+#include <map>
+#include <iostream>
+#include <algorithm>
+#include<utility>
+
 
 using namespace std;
 
 // TODO: Your Sudoku class goes here:
 class Sudoku{
+private:
 public:
     int size;
     vector<vector<set<int>>> board;
@@ -32,6 +39,55 @@ public:
         }
         return -1;
     }
+
+    const int removeValueFomRow(const int row, const int value) {
+		int deleted = 0;
+		for (int i = 0; i < size; ++i) {
+			if (board.at(row).at(i).erase(value) == 1)
+				deleted++;
+		}
+		return deleted;
+	}
+
+	const int removeValueFomColumn(int column,  int value) {
+		int deleted = 0;
+		for (int i = 0; i < size; ++i) {
+			if (board.at(i).at(column).erase(value) == 1)
+				deleted++;
+		}
+		return deleted;
+	}
+
+	const int removeValueFomBox( int boxRow,  int boxCol,  int value) {
+		int deleted = 0;
+		for (double i = sqrt(size) * boxRow; i < sqrt(size) * (boxRow + 1); ++i) {
+			for (double j = sqrt(size) * boxCol; j < sqrt(size) * (boxCol + 1); ++j) {
+				if (board.at((int)i).at((int)j).erase(value) == 1)
+					deleted++;
+			}
+		}
+		return deleted;
+	}
+
+    const bool setSquare(const int row, const int column, const int value){
+        board.at(row).at(column).clear();
+        board.at(row).at(column).insert(value);
+        bool flag =true;
+        while (true){
+            loop();
+        }
+        return true;
+    }
+
+    void loop(){
+        for (int i = 0; i < size; ++i) {
+			for (int j = 0; j < size; ++j) {
+                removeValueFomRow();
+                removeValueFomColumn();
+                removeValueFomBox();
+                }
+            }
+        }
 
 };
 
