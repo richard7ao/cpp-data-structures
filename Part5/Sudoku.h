@@ -6,7 +6,7 @@
 #include<math.h>
 #include<map>
 #include<iostream>
-#include "SudokuSquare.h"
+//#include "SudokuSquare.h"
 using namespace std;
 
 // TODO: Your Sudoku class goes here:
@@ -146,12 +146,11 @@ public:
             if(!loopGrid()){
                 return false;
             }
-            if(isSolution()){
+            if(correct.size() ==(size*size)){
                 return true;
             }
-            else{
-                deleteDup();
-            }
+            deleteDup();
+
             
         }
         return true;
