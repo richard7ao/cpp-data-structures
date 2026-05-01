@@ -53,14 +53,14 @@ int stringConstruction(string& format,int cloneCost, int appendCost){
             }
             finalCost+=cloneCost;
             previousClones.push_back(biggestclone);
-            cout << "Cloned" << endl;
+            //cout << "Cloned" << endl;
         }
         else{
             s1 = s1 + format[count];
             remainingString.erase(0,1);
             finalCost+=appendCost;
             count++;
-            cout << "appended" << endl;
+            //cout << "appended" << endl;
 
         }
         

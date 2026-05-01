@@ -72,14 +72,15 @@ public:
     const bool setSquare(const int row, const int column, const int value){
         board.at(row).at(column).clear();
         board.at(row).at(column).insert(value);
-        bool flag =true;
-        while (true){
+        int count=0;
+        while (count!=100){
             loop();
+            count++;
         }
         return true;
     }
 
-    void loop(){
+    bool loop(){
         for (int i = 0; i < size; ++i) {
 			for (int j = 0; j < size; ++j) {
                 int val = *board.at(i).at(j).begin();
@@ -87,9 +88,14 @@ public:
                     removeValueFomRow(i, val);
 					removeValueFomColumn(j, val);
 				    removeValueFomBox((int)(i / sqrt(size)), (int)(j / sqrt(size)), val);
+                    board.at(i).at(j).insert(val);
+                    }
+                if(board.at(i).at(j).size() == 0){
+                    return false;
                     }
                 }
             }
+            return true;
         }
 
 };
