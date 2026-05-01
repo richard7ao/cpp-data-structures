@@ -10,7 +10,8 @@ class BestFirstSearch {
 
 protected:
 
-    /// Make sure you increment this every time you 'expand' a node, by getting it successors and putting them on the queue        
+    /// Make sure you increment this every time you 'expand' a node, by getting it successors and putting them on the queue
+            
     int nodes = 0;
     
     
