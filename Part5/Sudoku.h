@@ -2,6 +2,8 @@
 #define SUDOKU_H
 
 #include "Searchable.h"
+#include <set>
+
 using namespace std;
 
 // TODO: Your Sudoku class goes here:
@@ -30,7 +32,8 @@ public:
         }
         return -1;
     }
-}
+
+};
 
 
 
