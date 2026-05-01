@@ -89,10 +89,9 @@ public:
 
     NodeIterator<T> insert(NodeIterator<T> itr, T data){
         Node<T> *newData = new Node<T>(data);
-        Node<T> *previousNode = itr.getCurrent() -> previous;
+        newData -> previous = itr.getCurrent() -> previous;
         newData -> next = itr.getCurrent();
-        newData -> previous = previousNode;
-        previousNode -> next = newData;
+        itr.getCurrent() -> previous -> next = newData;
         itr.getCurrent() -> previous = newData;
         return NodeIterator<T>(newData);
     }

@@ -21,11 +21,11 @@ public:
         for(int x= 0; x< size; x++){
             vector<set<int>> setVector;
             for(int y= 0; y< size; y++){
-                set<int> intSet;
+                set<int> set;
                 for(int element= 1; element<= size; element++){
-                    intSet.insert(element);
+                    set.insert(element);
                 }
-                setVector.push_back(intSet);
+                setVector.push_back(set);
             }
             board.push_back(setVector);
         }

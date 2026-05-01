@@ -25,13 +25,8 @@ public:
     latitude(latitude), longitude(longitude), name(name), age(age), time(time){
     }
 
-    void write(ostream & output){
-        output
-        << "{" << latitude << ", "
-        << longitude << ", "
-        << "\"" << name << "\"" << ", "
-        << age << ", "
-        << time << "}";
+    void output(ostream & output){
+        output<< "{" << latitude << ", "<< longitude << ", "<< "\"" << name << "\"" << ", "<< age << ", "<< time << "}";
     }
 
     const double getLatitude(){
@@ -54,14 +49,9 @@ public:
 };
 
 ostream & operator << (ostream & output, CovidCase & println){
-    println.write(output);
+    println.output(output);
     return output;
 }
-
-
-
-
-
 // don't write any code below this line
 
 #endif

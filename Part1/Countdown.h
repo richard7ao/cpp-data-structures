@@ -47,27 +47,27 @@ double evaluateCountdown(string _string){
     vector<double> result;
     istringstream iss(_string);
     for(string _string; iss >> _string; )
-        if (_string == "+"){
+        if(_string == "+"){
             double num1 = result[result.size()-1];
             result.erase(result.end()-1);
             double num2 = result[result.size()-1];
             result.erase(result.end()-1);
             result.push_back(num2 + num1);
-        } else if (_string == "-"){
+        } else if(_string == "-"){
             double num1 = result[result.size()-1];
             result.erase(result.end()-1);
             double num2 = result[result.size()-1];
             result.erase(result.end()-1);
             result.push_back(num2 - num1);
         }
-        else if (_string == "*"){
+        else if(_string == "*"){
             double num1 = result[result.size()-1];
             result.erase(result.end()-1);
             double num2 = result[result.size()-1];
             result.erase(result.end()-1);
             result.push_back(num2 * num1);
         }
-        else if (_string == "/"){
+        else if(_string == "/"){
             double num1 = result[result.size()-1];
             result.erase(result.end()-1);
             double num2 = result[result.size()-1];
@@ -83,9 +83,9 @@ vector<int> sortB(vector<int> _vector){
     while(swap)
     {
         swap = false;
-        for (int i = 0; i < _vector.size()-1; i++)
+        for(int i = 0; i < _vector.size()-1; i++)
         {
-            if (_vector[i]>_vector[i+1] )
+            if(_vector[i]>_vector[i+1] )
             {
                 int temp=_vector[i];
                 _vector[i] = _vector[i+1];
@@ -134,25 +134,25 @@ CountdownSolution solveCountdownProblem(vector<int> nums, int target){
                 for(int c = 0; c < operVec.size(); ++c){
                     for(int d = 0; d < operVec.size(); ++d){
                         for(int e = 0; e < operVec.size(); ++e){
-                            for (int numofnum=0; numofnum < 6; ++numofnum) {
+                            for(int numofnum=0; numofnum < 6; ++numofnum) {
                                 string s="";
                                 s = s + intToString(numVec[0]);
                                 for(int i = 1; i <= numofnum ; ++i){
                                     s = s + " " + intToString(numVec[i]) ;
                                 }
-                                if (numofnum>=1){
+                                if(numofnum>=1){
                                     s = s + " " + operVec[a];
                                 }
-                                if (numofnum>=2){
+                                if(numofnum>=2){
                                     s = s + " " + operVec[b];
                                 }
-                                if (numofnum>=3){
+                                if(numofnum>=3){
                                     s = s + " " + operVec[c];
                                 }
-                                if (numofnum>=4){
+                                if(numofnum>=4){
                                     s = s + " " + operVec[d];
                                 }
-                                if (numofnum>=5){
+                                if(numofnum>=5){
                                     s = s + " " + operVec[e];
                                 }
                                 double result = evaluateCountdown(s);
@@ -160,10 +160,10 @@ CountdownSolution solveCountdownProblem(vector<int> nums, int target){
                                     result = result * -1;
                                 }
                                 double difference = target - result;
-                                if (difference ==0){
+                                if(difference == 0){
                                     return CountdownSolution(s, result);
                                 }
-                                 else if (closetvalue > abs(target - result)){
+                                 else if( abs(target - result)<closetvalue ){
                                     closetvalue = difference;
                                     closetstring = s;
                                 }

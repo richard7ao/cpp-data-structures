@@ -34,6 +34,10 @@ public:
         return node;
     }
 
+    void operator=(const BinarySearchTree &tree){
+        root= unique_ptr<TreeNode<T>>(copyConstructor(tree.root.get()));
+    }
+
     ostream& write(ostream& output) const{
         root->write(output);
         return output;
@@ -185,9 +189,7 @@ public:
             }
         }
     }
-    void operator=(const BinarySearchTree &tree){
-        root= unique_ptr<TreeNode<T>>(copyConstructor(tree.root.get()));
-    }
+    
 
     TreeNodeIterator<T> begin(){
         if(root== nullptr){
@@ -205,7 +207,8 @@ public:
         return TreeNodeIterator<T>(nullptr);
     }
     int maxDepth(){
-        return maxDepth(root.get());
+        int max = maxDepth(root.get());
+        return max;
     }
 
     int maxDepth(TreeNode<T> *node){
@@ -215,7 +218,7 @@ public:
             if(leftDepth < rightDepth){
                 return(rightDepth + 1);
                 }
-            else{
+            if(rightDepth>leftDepth){
                 return(leftDepth + 1);
                 }
             }

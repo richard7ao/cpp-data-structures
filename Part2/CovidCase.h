@@ -50,19 +50,8 @@ public:
     }
 
     void write(ostream & output){
-        output
-        << "{" << latitude << ", "
-        << longitude << ", "
-        << "\"" << name << "\"" << ", "
-        << age << ", "
-        << time << "}";
+        output<< "{" << latitude << ", "<< longitude << ", "<< "\"" << name << "\"" << ", "<< age << ", "<< time << "}";
     }
-
-
-
-    
-
-
 
     const double getLatitude(){
         return latitude;
