@@ -7,9 +7,6 @@
 
 using namespace std;
 
-//Last commit
-// this is provided code for the last part of the README
-
 string intToString(const int x) {
     ostringstream str;
     str << x;
@@ -191,9 +188,6 @@ CountdownSolution solveCountdownProblem(vector<int> nums, int target){
 
 
 
-
-
-// Do not edit below this line
 
 
 #endif

@@ -6,11 +6,6 @@
 #include <iostream>
 
 
-//Last commit
-
-//Last commit
-//Last commit
-// TODO your code goes here:
 
 template<typename T>
 class BinarySearchTree{
@@ -231,8 +226,5 @@ public:
 
     }
 };
-
-
-// do not edit below this line
 
 #endif

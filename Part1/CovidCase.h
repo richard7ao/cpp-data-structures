@@ -9,8 +9,7 @@
 
 using namespace std;
 using std::ostream;
-//Last commit
-// TODO: your code  goes here
+
 class CovidCase {
 
 private:
@@ -52,7 +51,5 @@ ostream & operator << (ostream & output, CovidCase & println){
     println.output(output);
     return output;
 }
-// don't write any code below this line
-
 #endif
 

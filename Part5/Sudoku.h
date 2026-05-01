@@ -8,8 +8,7 @@
 #include<iostream>
 //#include "SudokuSquare.h"
 using namespace std;
-//Last commit
-// TODO: Your Sudoku class goes here:
+
 class Sudoku : public Searchable{
 private:
 int size;
@@ -183,7 +182,7 @@ public:
                         board[x][y].insert(value);
                     }
                 }
-                else if(board[x][y].size()== 0 || board[x][y].size()>size){//Range changing
+                else if(board[x][y].size()== 0 || board[x][y].size()>size){
                     return false;
                 }
                 
@@ -206,7 +205,7 @@ public:
                                 deleteRowVal(x,i);
                                 board[x][y].insert(i);
                                 board[x][posy].insert(i);
-                                changes -= 2;//To balance the changes int if it gets to large theres an over flow error
+                                changes -= 2;
                             }
                             
                         }
@@ -230,7 +229,7 @@ public:
                                 deleteValCol(y,i);
                                 board[x][y].insert(i);
                                 board[posx][y].insert(i);
-                                changes -= 2;//To balance the changes int if it gets to large theres an over flow error
+                                changes -= 2;
                             }
                             
                         }

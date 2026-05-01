@@ -3,8 +3,7 @@
 
 #include "CovidCase.h"
 #include <utility>
-//Last commit
-// TODO: your code goes here
+
 bool sortbytime(pair<CovidCase,pair<int,bool>> &first,pair<CovidCase,pair<int,bool>> &second){
     if(first.second.first<second.second.first){
         return true;
@@ -90,7 +89,7 @@ public:
         vector<TimeAndCaseData> currentCase;
         vector<pair<double, CovidCase>> remainingLocations;
         currentCase = getCasesOverTime(length);
-        int count = -1;//Theres a value for time 0 and value for end of all cases   
+        int count = -1;
         for(int i=0; i<currentCase.size()-1;i++){
             if(currentCase[i].getTime()<=time){
                 count++;
@@ -117,10 +116,6 @@ public:
 };
 
 
-
-
-
-// don't write any code below this line
 
 #endif
 

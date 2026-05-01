@@ -14,8 +14,7 @@
 using namespace std;
 using std::ostream;
 using std::vector;
-//Last commit
-// TODO: your code  goes here
+
 class CovidCase {
 
 private:
@@ -105,7 +104,6 @@ ostream & operator << (ostream & output, CovidCase & println){
 
 
 
-// don't write any code below this line
 
 #endif
 

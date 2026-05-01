@@ -2,7 +2,6 @@
 #define TREEMAP_H
 
 #include "tree.h"
-//Last commit
 template<typename Key, typename Value>
 class KeyValuePair {
     
@@ -11,7 +10,6 @@ public:
     const Key k;
     Value v;
     
-    // TODO your code for KeyValuePair goes here
     KeyValuePair(): k(){}
 
     KeyValuePair(Key k): k(k){}
@@ -56,7 +54,6 @@ public:
         tree.write(o);
     }
     
-    // TODO your code for TreeMap goes here:
     KeyValuePair<Key,Value> *find(const Key & k){
         return &(tree.find(KeyValuePair<Key,Value>(k))->data);
     }
@@ -66,6 +63,5 @@ public:
 };
 
 
-// do not edit below this line
 
 #endif

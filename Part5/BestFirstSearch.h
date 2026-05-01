@@ -8,7 +8,6 @@
 #include <algorithm>
 using namespace std;
 using std::unique_ptr;
-//Last commit
 class priority{
 public:
     bool operator()(const unique_ptr<Searchable> & first, const unique_ptr<Searchable> & second){
@@ -20,8 +19,7 @@ class BestFirstSearch {
 
 
 protected:
-
-    /// Make sure you increment this every time you 'expand' a node, by getting it successors and putting them on the queue        
+   
     int nodes = 0;
     priority_queue<unique_ptr<Searchable>, vector<unique_ptr<Searchable>>, priority> priorityQueue;
 
@@ -30,7 +28,6 @@ protected:
 public:
 
     BestFirstSearch(std::unique_ptr<Searchable> && startFrom) {
-        // TODO Put startFrom onto the queue:
         priorityQueue.push(move(startFrom));
         
     }
@@ -59,6 +56,5 @@ public:
 };
 
 
-// Do not edit below this line
 
 #endif
