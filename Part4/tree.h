@@ -207,8 +207,7 @@ public:
         return TreeNodeIterator<T>(nullptr);
     }
     int maxDepth(){
-        int max = maxDepth(root.get());
-        return max;
+        return maxDepth(root.get());
     }
 
     int maxDepth(TreeNode<T> *node){
@@ -218,7 +217,7 @@ public:
             if(leftDepth < rightDepth){
                 return(rightDepth + 1);
                 }
-            if(rightDepth>leftDepth){
+            else{
                 return(leftDepth + 1);
                 }
             }
