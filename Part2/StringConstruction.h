@@ -10,11 +10,9 @@
 using std::string;
 using namespace std;
 
-
+//Last commit
 // TODO: your code goes here:
 int stringConstruction(string& format,int cloneCost, int appendCost){
-
-    int n = format.size();
     int finalCost =0;
     string s1="",s2="",remS="";
     string remainingString = format;

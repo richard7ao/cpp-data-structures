@@ -8,7 +8,7 @@
 #include <algorithm>
 using namespace std;
 using std::unique_ptr;
-
+//Last commit
 class priority{
 public:
     bool operator()(const unique_ptr<Searchable> & first, const unique_ptr<Searchable> & second){

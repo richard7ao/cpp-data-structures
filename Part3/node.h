@@ -7,7 +7,7 @@ using std::cerr;
 using std::endl;
 
 // Do not add any #include statements here.  If you have a convincing need for adding a different `#include` please post in the forum on KEATS.
-
+//Last commit
 // TODO your code for the Node class goes here:
 
 template<typename T>
@@ -65,6 +65,7 @@ public:
         current = newCurrent;
         return current;
     }
+
     void delCurrent() {
         delete current;
     }

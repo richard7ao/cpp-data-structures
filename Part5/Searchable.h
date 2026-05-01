@@ -8,7 +8,7 @@
 using std::vector;
 using std::unique_ptr;
 using std::ostream;
-
+//Last commit
 // Don't edit this file
 
 class Searchable {
