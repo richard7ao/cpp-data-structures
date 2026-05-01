@@ -134,11 +134,11 @@ CountdownSolution solveCountdownProblem(vector<int> nums, int target){
     bool flag =true;
     while(flag){
         int count=1;
-        for(int a = 0; a < 4; ++a){
-            for(int b = 0; b < 4; ++b){
-                for(int c = 0; c < 4; ++c){
-                    for(int d = 0; d < 4; ++d){
-                        for(int e = 0; e < 4; ++e){
+        for(int a = 0; a < operVec.size(); ++a){
+            for(int b = 0; b < operVec.size(); ++b){
+                for(int c = 0; c < operVec.size(); ++c){
+                    for(int d = 0; d < operVec.size(); ++d){
+                        for(int e = 0; e < operVec.size(); ++e){
                             for (int numofnum=0; numofnum < 6; ++numofnum) {
                                 string s="";
                                 s = s + intToString(nums[0]);
