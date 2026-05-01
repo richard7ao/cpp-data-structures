@@ -31,7 +31,7 @@ public:
         }
     }
 
-     int getSquare( int row, int col) {
+    const int getSquare(const int row,const int col) const{
         if(board[row][col].size()== 1){
             return *board[row][col].begin();
         }
@@ -119,14 +119,14 @@ public:
     }
 
 
-    void deleteRowVal( int row, int value){
+    void deleteRowVal(const int row,const int value){
         for(int y= 0; y< size; y++){
             if(board[row][y].erase(value)){
                 changes +=1;}
         }
     }
 
-    void deleteValCol( int column, int value){
+    void deleteValCol(const int column,const int value){
         for(int x= 0; x< size; x++){
             if(board[x][column].erase(value)){
                 changes +=1;}
@@ -143,7 +143,7 @@ public:
     }
 
 
-      bool setSquare( int row, int column, int value){
+     const bool setSquare(const int row,const int column,const int value){
         board[row][column].clear();
         deleteValAll(row,column,value);
         correct.insert({row,column});
@@ -172,7 +172,7 @@ public:
         deleteValBox(x/sqrt(size),y/sqrt(size),value);
     }
 
-     bool loop(){
+    const bool loop(){
         for(int y= 0; y< size; y++){
             for(int x= 0; x< size; x++){
                 if(board[x][y].size()== 1){
@@ -192,7 +192,7 @@ public:
         return true;
     }
 
-     void deleteDup(){
+    const void deleteDup(){
         //deletes dups in rows
         for(int x= 0; x< size; x++){
             map<set<int>,int> hashmap;
