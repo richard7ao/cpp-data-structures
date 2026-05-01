@@ -152,12 +152,12 @@ public:
             tempRoot->setRightChild(node);
             balanceFactor(node);
             return node;
-                }
+            }
         else{
             tempRoot->setLeftChild(node);
             balanceFactor(node);
             return node;
-        }
+            }
         }
     }
 
