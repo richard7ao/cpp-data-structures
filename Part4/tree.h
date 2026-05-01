@@ -164,18 +164,23 @@ public:
 
     TreeNode<T>* find(T data){
         TreeNode<T> *tempRoot=root.get();
-        while(tempRoot->rightChild.get()!= nullptr||tempRoot->leftChild.get()!= nullptr){
+        while(true){
             if(data < tempRoot->data){
+                if (tempRoot->leftChild.get() == nullptr){
+                    return nullptr;
+                }
                 tempRoot= tempRoot->leftChild.get();
             } 
             else if(tempRoot->data < data){
+                if (tempRoot->rightChild.get() == nullptr){
+                    return nullptr;
+                }
                 tempRoot= tempRoot->rightChild.get();
             }
-            else if(tempRoot->data ==data){
+            else{
                 return tempRoot;
             }
         }
-        return nullptr;
     }
     void operator=(const BinarySearchTree &tree){
         root= unique_ptr<TreeNode<T>>(copyConstructor(tree.root.get()));
