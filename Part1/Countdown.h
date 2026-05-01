@@ -123,12 +123,11 @@ void create(vector<int>& nums,vector<vector<int>>&v,int i){
 
 CountdownSolution solveCountdownProblem(vector<int> nums, int target){
     vector<std::string> operVec;
-
     operVec.push_back("+");
     operVec.push_back("-");
     operVec.push_back("*");
     operVec.push_back("/");
-    double closetvalue = INT8_MAX;
+    double closetvalue;
     std::string closetstring;
     vector<int> numVec = sortB(nums);
     vector<vector<int>> combinations = getCombinations(numVec);

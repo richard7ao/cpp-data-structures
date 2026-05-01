@@ -58,7 +58,7 @@ public:
         vector<CovidCase> activeCases;
         vector<pair<CovidCase,pair<int,bool>>> timeStampedData;
         for(CovidCase i : CovidList){
-            timeStampedData.push_back(pair<CovidCase,pair<int,bool>>(i,pair<int,bool>(i.getTime(),true)) );            
+            timeStampedData.push_back({i,pair<int,bool>(i.getTime(),true)} );            
         }
         sort(timeStampedData.begin(), timeStampedData.end(), sortbytime);
         rVec.push_back(TimeAndCaseData(0,0, activeCases));
@@ -67,7 +67,7 @@ public:
         while(count < timeStampedData.size()){
             if(timeStampedData[count].second.second){
                 numCases = numCases + 1;
-                timeStampedData.push_back(pair<CovidCase,pair<int,bool>>(timeStampedData[count].first,pair <int,bool>(timeStampedData[count].second.first+activeTime,false)));
+                timeStampedData.push_back({timeStampedData[count].first,pair <int,bool>(timeStampedData[count].second.first+activeTime,false)});
                 activeCases.push_back(timeStampedData[count].first);
                 sort(timeStampedData.begin(), timeStampedData.end(), sortbytime);
             } 
@@ -98,12 +98,12 @@ public:
         }
         vector<CovidCase> activeCases = currentCase[count].getActiveCases();
         for(CovidCase data: activeCases){
-            remainingLocations.push_back(pair<double, CovidCase>(currentPoint.distanceTo(data), data));
+            remainingLocations.push_back({currentPoint.distanceTo(data), data});
         }
         while(remainingLocations.size()>0){
             vector<pair<double, CovidCase>> temp;
             for(pair<double, CovidCase> data : remainingLocations){
-                temp.push_back(pair<double, CovidCase>(currentPoint.distanceTo(data.second), data.second));
+                temp.push_back({currentPoint.distanceTo(data.second), data.second});
             }
             remainingLocations = temp;
             sort(remainingLocations.begin(), remainingLocations.end(), sortdistance);

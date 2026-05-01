@@ -11,7 +11,7 @@ using namespace std;
 
 // TODO your code goes here:
 template<typename T>
-class LinkedList {
+class LinkedList{
 private:
     Node<T> *head;
     Node<T> *tail;
@@ -30,17 +30,17 @@ public:
         if(count == 0){
             head = node;
             tail = node;
-        }else{
-            head->previous = node;
-            node->next = head;
-            head = node;
-
         }
-        ++count;
+        else{
+            head ->  previous = node;
+            node ->  next = head;
+            head = node;
+        }
+        count+=1;
     }
 
     T front(){
-        return head->data;
+        return head -> data;
     }
 
     void push_back(T data){
@@ -48,80 +48,85 @@ public:
         if(count == 0){
             head = node;
             tail = node;
-        }else{
-            tail->next = node;
-            node->previous = tail;
+        }
+        else{
+            tail -> next = node;
+            node -> previous = tail;
             tail = node;
         }
-        ++count;
+        count+=1;
     }
 
     T back(){
-        return tail->data;
+        return tail -> data;
     }
 
     int size(){
         return count;
     }
 
-    NodeIterator<T> begin() const {
+    NodeIterator<T> begin() const{
         return NodeIterator<T>(head);
     }
 
-    NodeIterator<T> end() const {
+    NodeIterator<T> end() const{
         return NodeIterator<T>(nullptr);
     }
     
-    void reverse() {
-        Node<T> *temp = nullptr;
+    void reverse(){
+        Node<T> *nodeT = nullptr;
         Node<T> *node = head;
         while (node !=  nullptr){
-            temp = node->previous;
-            node->previous = node->next;
-            node->next = temp;
-            node = node->previous;
+            nodeT = node -> previous;
+            node -> previous = node -> next;
+            node -> next = nodeT;
+            node = node -> previous;
         }
-        if(temp != nullptr) {
-            head = temp->previous;
+        if(nodeT != nullptr){
+            head = nodeT -> previous;
         }
     }
 
     NodeIterator<T> insert(NodeIterator<T> itr, T data){
         Node<T> *newData = new Node<T>(data);
-        Node<T> *previousNode = itr.getCurrent()->previous;
-        newData->previous = previousNode;
-        newData->next = itr.getCurrent();
-        previousNode->next = newData;
-        itr.getCurrent()->previous = newData;
+        Node<T> *previousNode = itr.getCurrent() -> previous;
+        newData -> next = itr.getCurrent();
+        newData -> previous = previousNode;
+        previousNode -> next = newData;
+        itr.getCurrent() -> previous = newData;
         return NodeIterator<T>(newData);
     }
 
     NodeIterator<T> erase(NodeIterator<T> itr){
         if (count == 0){
             return NodeIterator<T>(nullptr);
-        }else if (count == 1){
+            }
+        else if (count == 1){
             itr.delCurrent();
-            --count;
+            count-=1;
             return NodeIterator<T>(nullptr);
-        }else if (itr.getCurrent() == head){
-            head = itr.getCurrent()->next;
-            head->previous = nullptr;
+            }
+        else if (itr.getCurrent() == tail){
+            tail = itr.getCurrent() -> previous;
+            tail -> next = nullptr;
             itr.delCurrent();
-            --count;
+            count-=1;
+            return NodeIterator<T>(nullptr);
+            }
+        else if (itr.getCurrent() == head){
+            head = itr.getCurrent() -> next;
+            head -> previous = nullptr;
+            itr.delCurrent();
+            count-=1;
             return NodeIterator<T>(head);
-        }else if (itr.getCurrent()==tail){
-            tail = itr.getCurrent()->previous;
-            tail->next = nullptr;
-            itr.delCurrent();
-            --count;
-            return NodeIterator<T>(nullptr);
-        }else{
-            itr.getCurrent()->previous->next = itr.getCurrent()->next;
-            itr.getCurrent()->next->previous = itr.getCurrent()->previous;
-            NodeIterator<T> temp = NodeIterator<T>(itr.getCurrent());
+            }
+        else{
+            itr.getCurrent() -> next -> previous = itr.getCurrent() -> previous;
+            itr.getCurrent() -> previous -> next = itr.getCurrent() -> next;
+            NodeIterator<T> nodeT = NodeIterator<T>(itr.getCurrent());
             ++itr;
-            temp.delCurrent();
-            --count;
+            nodeT.delCurrent();
+            count-=1;
             return itr;
         }
     };
