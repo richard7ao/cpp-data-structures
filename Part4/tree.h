@@ -164,7 +164,7 @@ public:
 
     TreeNode<T>* find(T data){
         TreeNode<T> *tempRoot=root.get();
-        while(tempRoot->rightChild.get()!= nullptr&&tempRoot->leftChild.get()!= nullptr){
+        while(tempRoot->rightChild.get()!= nullptr||tempRoot->leftChild.get()!= nullptr){
             if(data < tempRoot->data){
                 tempRoot= tempRoot->leftChild.get();
             } 
