@@ -98,12 +98,19 @@ public:
             return false;
         }
     }
+
+    void setNewLocation(double newlatitude, double newlongitude){
+        latitude = newlatitude;
+        longitude = newlongitude;
+    }
+    
 };
 
 ostream & operator << (ostream & output, CovidCase & println){
     println.write(output);
     return output;
 }
+
 
 
 

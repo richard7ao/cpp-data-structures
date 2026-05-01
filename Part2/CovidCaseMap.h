@@ -13,6 +13,14 @@ bool sortbytime(pair<CovidCase,pair<int,bool>> &first,pair<CovidCase,pair<int,bo
         return false;
     }
 }
+bool sortdistance(pair<double,CovidCase> &first, pair<double,CovidCase> &second){
+    if(first.first<second.first){
+        return true;
+    }
+    else{
+        return false;
+    }
+}
 class TimeAndCaseData{
 private:
     int time;
@@ -71,6 +79,40 @@ public:
             count +=1;
         }
         return rVec;
+    }
+
+    
+
+    double supportVisitGreedyTSP(double latitude, double longitute, int time, int length){
+        double distance = 0;
+        CovidCase startPoint(latitude,longitute);
+        CovidCase currentPoint = startPoint;
+        vector<TimeAndCaseData> currentCase;
+        vector<pair<double, CovidCase>> remainingLocations;
+        currentCase = getCasesOverTime(length);
+        int count = -1;//Theres a value for time 0 and value for end of all cases   
+        for(int i=0; i<currentCase.size()-1;i++){
+            if(currentCase[i].getTime()<=time){
+                count++;
+            }
+        }
+        vector<CovidCase> activeCases = currentCase[count].getActiveCases();
+        for(CovidCase data: activeCases){
+            remainingLocations.push_back(pair<double, CovidCase>(currentPoint.distanceTo(data), data));
+        }
+        while(remainingLocations.size()>0){
+            vector<pair<double, CovidCase>> temp;
+            for(pair<double, CovidCase> data : remainingLocations){
+                temp.push_back(pair<double, CovidCase>(currentPoint.distanceTo(data.second), data.second));
+            }
+            remainingLocations = temp;
+            sort(remainingLocations.begin(), remainingLocations.end(), sortdistance);
+            distance = distance + remainingLocations[0].first;
+            currentPoint.setNewLocation(remainingLocations[0].second.getLatitude(), remainingLocations[0].second.getLongitude());
+            remainingLocations.erase(remainingLocations.begin());
+        }
+        distance += currentPoint.distanceTo(startPoint);
+        return distance;
     }
 };
 
