@@ -97,7 +97,6 @@ public:
     }
     void rebalance(TreeNode<T>* node){
         if (node->leftChild == nullptr){
-            
             if (node->rightChild.get()->leftChild.get() == nullptr){
                 leftRotation(node);
             }
@@ -106,7 +105,6 @@ public:
             }
         }
         else{
-            
             if (node->leftChild.get()->leftChild.get() == nullptr){
                 leftRightRotation(node);
             }
@@ -120,9 +118,17 @@ public:
         if(temp != nullptr){
             temp = temp->parent;
             if (temp != nullptr){
-                if (maxDepth(temp->leftChild.get())-maxDepth(temp->rightChild.get()) == 2 || maxDepth(temp->rightChild.get())-maxDepth(temp->rightChild.get()) == 2){
-                        rebalance(temp);
-                        }
+                int a=0;
+                int b=0;
+                if (temp->leftChild.get() != nullptr) {
+                    a = maxDepth(temp->leftChild.get());
+                }
+                if (temp->rightChild.get() != nullptr) {
+                    b = maxDepth(temp->rightChild.get());
+                }
+                if (a - b == 2 || b - a == 2) {
+                    rebalance(temp);
+                }
             }
         }
     }
